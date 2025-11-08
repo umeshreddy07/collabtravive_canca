@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 Collaborative Canvas - Real-Time Drawing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Username Modal -->
+    <div id="usernameModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Enter Your Username</h2>
+            <input type="text" id="usernameInput" placeholder="Your name..." maxlength="20" autofocus>
+            <button id="usernameBtn">Start Drawing</button>
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <div class="tool-section">
+            <input id="username" placeholder="Enter username" style="width: 100%; padding: 8px; margin-bottom: 8px;">
+            <button id="startBtn" style="width: 100%; padding: 8px;">Start Drawing</button>
+        </div>
+
+        <div class="tool-section">
+            <label for="colorPicker">Color:</label>
+            <input type="color" id="colorPicker" value="#000000">
+        </div>
+
+        <div class="tool-section">
+            <label for="widthRange">Width:</label>
+            <input type="range" id="widthRange" min="1" max="50" value="4">
+            <span id="strokeWidthValue">4</span> px
+        </div>
+
+        <div class="tool-section">
+            <label>Brushes:</label>
+            <button id="tool-pen" data-tool="pen" class="tool-button active" title="Pen">Pen</button>
+            <button id="tool-pencil" data-tool="pencil" class="tool-button" title="Pencil">Pencil</button>
+            <button id="tool-marker" data-tool="marker" class="tool-button" title="Marker">Marker</button>
+            <button id="tool-highlighter" data-tool="highlighter" class="tool-button" title="Highlighter">Highlighter</button>
+            <button id="tool-eraser" data-tool="eraser" class="tool-button" title="Eraser">Eraser</button>
+        </div>
+
+        <div class="tool-section">
+            <label>Shapes:</label>
+            <button id="tool-rect" data-tool="rect" class="tool-button" title="Rectangle">□</button>
+            <button id="tool-ellipse" data-tool="ellipse" class="tool-button" title="Ellipse">○</button>
+            <button id="tool-triangle" data-tool="triangle" class="tool-button" title="Triangle">△</button>
+            <button id="tool-cube" data-tool="cube" class="tool-button" title="Cube">⬜</button>
+            <button id="tool-star" data-tool="star" class="tool-button" title="Star">⭐</button>
+            <button id="tool-cloud" data-tool="cloud" class="tool-button" title="Cloud">☁</button>
+            <button id="tool-arrow" data-tool="arrow" class="tool-button" title="Arrow">↗</button>
+            <button id="tool-speech" data-tool="speech" class="tool-button" title="Speech Bubble">💬</button>
+        </div>
+
+        <div class="tool-section">
+            <button id="undoBtn">Undo (Ctrl+Z)</button>
+            <button id="redoBtn">Redo (Ctrl+Y)</button>
+            <button id="clearBtn">Clear All</button>
+            <button id="saveBtn">Save PNG</button>
+        </div>
+
+        <div class="user-list">
+            <h3>👥 Online Users</h3>
+            <ul id="usersOnline">
+                <!-- User list will be populated here -->
+            </ul>
+        </div>
+    </div>
+
+    <div id="connection-status" style="display: none;">Connecting...</div>
+    
+    <div id="drawingIndicator" class="drawing-status" style="display: none;"></div>
+
+    <main class="stage">
+        <div class="canvas-container">
+            <canvas id="drawingCanvas"></canvas>
+            <div id="cursorContainer">
+                <!-- Remote cursors will be rendered here -->
+            </div>
+        </div>
+    </main>
+    
+    <!-- Drawing Indicator - Outside canvas container, fixed position -->
+    <div id="whoDrawing" class="who-drawing"></div>
+
+    <!-- Socket.IO must load first as regular script -->
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- Load scripts in order - duplicate guards prevent re-execution -->
+    <script src="ui.js"></script>
+    <script src="canvas.js"></script>
+    <script src="websocket.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
